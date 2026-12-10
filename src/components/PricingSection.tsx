@@ -40,21 +40,27 @@ export function PricingSection({ onSelectPlanForApplication }: PricingSectionPro
   };
 
   return (
-    <section id="pricing" className="lukulu-courses-surface py-20 sm:py-24 px-5 sm:px-8 border-b border-ink/10">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta mb-3">
-            03 / Pricing &amp; Memberships
-          </p>
-          <h2 className="font-heading font-bold uppercase text-4xl sm:text-5xl text-ink tracking-tight">
+    <section
+      id="pricing"
+      className="lukulu-courses-surface scroll-mt-24 py-20 sm:py-24 lg:py-28 border-b border-ink/10"
+    >
+      <div className="lukulu-container">
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <div className="lukulu-eyebrow justify-center mb-3.5">
+            <span className="lukulu-eyebrow-rule" aria-hidden="true" />
+            <span>04 / Pricing &amp; Memberships</span>
+            <span className="lukulu-eyebrow-rule" aria-hidden="true" />
+          </div>
+          <h2 className="font-heading font-bold uppercase text-4xl sm:text-5xl text-ink tracking-tight leading-[1.03]">
             STRAIGHTFORWARD MONTHLY ACCESS.
           </h2>
-          <p className="mt-3 text-base text-ink-soft">
-            Transparent South African Rand (ZAR) pricing. Start with the essentials and upgrade as your music grows.
+          <p className="mt-3.5 text-base text-ink-soft max-w-[50ch] mx-auto leading-relaxed">
+            Transparent South African Rand (ZAR) pricing. Start with the essentials and upgrade
+            as your music grows.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {MEMBERSHIP_PLANS.map((plan) => {
             const isFeatured = 'featured' in plan && Boolean(plan.featured);
             return (
@@ -63,39 +69,57 @@ export function PricingSection({ onSelectPlanForApplication }: PricingSectionPro
                 className={`rounded-2xl p-6 flex flex-col justify-between border transition ${
                   isFeatured
                     ? 'bg-ink text-ivory border-ink shadow-2xl ring-2 ring-terracotta'
-                    : 'bg-white/90 text-ink border-ink/12 shadow-md'
+                    : 'bg-white/95 text-ink border-ink/12 shadow-md'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className={`text-xs font-bold uppercase tracking-widest ${
-                        isFeatured ? 'text-[#ff8357]' : 'text-terracotta'
+                  {/* Aligned Header Zone across all 4 cards */}
+                  <div
+                    className={`pb-5 border-b ${
+                      isFeatured ? 'border-white/12' : 'border-ink/10'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 min-h-[1.5rem]">
+                      <span
+                        className={`text-xs font-bold uppercase tracking-[0.16em] ${
+                          isFeatured ? 'text-[#ff8357]' : 'text-terracotta'
+                        }`}
+                      >
+                        {plan.name}
+                      </span>
+                      {isFeatured && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-terracotta text-ivory whitespace-nowrap">
+                          Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-baseline gap-1.5 mt-3 tabular-nums">
+                      <strong className="font-heading font-bold text-4xl leading-none">
+                        {plan.price}
+                      </strong>
+                      <span
+                        className={`text-xs font-medium ${
+                          isFeatured ? 'text-ivory/70' : 'text-ink-muted'
+                        }`}
+                      >
+                        {plan.period}
+                      </span>
+                    </div>
+
+                    <p
+                      className={`mt-2.5 text-xs leading-relaxed lg:min-h-[2.5rem] ${
+                        isFeatured ? 'text-ivory/80' : 'text-ink-soft'
                       }`}
                     >
-                      {plan.name}
-                    </span>
-                    {isFeatured && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-terracotta text-ivory">
-                        Most Popular
-                      </span>
-                    )}
+                      {plan.tagline}
+                    </p>
                   </div>
 
-                  <div className="flex items-baseline gap-1 mt-2">
-                    <strong className="font-heading font-bold text-4xl">{plan.price}</strong>
-                    <span className={`text-xs ${isFeatured ? 'text-ivory/70' : 'text-ink-muted'}`}>
-                      {plan.period}
-                    </span>
-                  </div>
-
-                  <p className={`mt-2 text-xs leading-relaxed ${isFeatured ? 'text-ivory/80' : 'text-ink-soft'}`}>
-                    {plan.tagline}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5 text-xs">
+                  {/* Aligned Feature Checklist Zone */}
+                  <ul className="mt-5 space-y-2.5 text-xs leading-snug">
                     {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
+                      <li key={feat} className="flex items-start gap-2.5">
                         <CheckIcon
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
                             isFeatured ? 'text-[#ff8357]' : 'text-terracotta'
@@ -112,9 +136,9 @@ export function PricingSection({ onSelectPlanForApplication }: PricingSectionPro
                   type="button"
                   disabled={loadingPlan === plan.id}
                   onClick={() => void handlePlanClick(plan.id, plan.name)}
-                  className={`mt-7 w-full py-3 px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-2 transition ${
+                  className={`mt-7 w-full h-11 px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap transition ${
                     isFeatured
-                      ? 'bg-terracotta text-ivory hover:bg-terracotta-dark'
+                      ? 'bg-terracotta text-ivory hover:bg-terracotta-dark shadow-md'
                       : 'lukulu-btn-dark'
                   }`}
                 >

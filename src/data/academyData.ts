@@ -146,7 +146,7 @@ export const ALL_COURSES: CourseModule[] = [
     duration: '3 weeks',
     description: 'Organise ISRCs, artwork specs, WAV masters, credits and catalogue folders cleanly before release day.',
     outcome: 'Assemble a complete label-ready release package.',
-    topics: ['ISRC & UPC fundamentals', 'Audio & cover artwork standards', ' stem archiving & naming conventions', 'Distributor delivery'],
+    topics: ['ISRC & UPC fundamentals', 'Audio & cover artwork standards', 'Stem archiving & naming conventions', 'Distributor delivery'],
   },
   {
     code: 'MB-03',
