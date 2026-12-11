@@ -3,7 +3,7 @@ name: Deploy Lukulu Academy to GitHub Pages
 on:
   push:
     branches:
-      - academy-rebuild-2026
+      - main
   workflow_dispatch:
 
 permissions:
