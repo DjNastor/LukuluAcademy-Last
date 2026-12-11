@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /student/
+Disallow: /api/
 
-Sitemap: https://www.lukuluacademy.com/sitemap.xml
+Sitemap: https://lar-main-self.vercel.app/sitemap.xml
